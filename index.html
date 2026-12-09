@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testla Funded FX | پلاتفۆرمی فەندکردنی تڕەیدەران</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Vazirmatn for Kurdish/Arabic & Plus Jakarta Sans for English -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#060913',
+                            card: '#0D1326',
+                            border: '#1E294B',
+                            primary: '#3B82F6',
+                            accent: '#00F0FF',
+                            success: '#10B981',
+                            danger: '#EF4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060913;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(13, 19, 38, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #1E294B;
+        }
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.25);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #00F0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060913; }
+        ::-webkit-scrollbar-thumb { background: #1E294B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- ==================== 1. LANDING PAGE VIEW ==================== -->
+    <div id="landing-view">
+        <!-- Navbar -->
+        <nav class="fixed w-full z-50 glass-card border-b border-brand-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('landing')">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center font-bold text-xl text-white shadow-lg">
+                            T
+                        </div>
+                        <span class="text-xl font-extrabold tracking-wider">TESTLA <span class="gradient-text">FUNDED FX</span></span>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                        <a href="#challenges" class="hover:text-cyan-400 transition" data-i18n="nav_challenges">چالێنجەکان</a>
+                        <a href="#rules" class="hover:text-cyan-400 transition" data-i18n="nav_rules">یاساکان</a>
+                        <a href="#payouts" class="hover:text-cyan-400 transition" data-i18n="nav_payouts">ڕاکێشانی قازانج</a>
+                        <a href="#faq" class="hover:text-cyan-400 transition" data-i18n="nav_faq">پرسیارە باوەکان</a>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleLanguage()" class="px-3 py-2 rounded-lg border border-brand-border text-xs font-semibold hover:bg-slate-800 transition flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-cyan-400"></i>
+                            <span id="lang-btn-text">English</span>
+                        </button>
+                        <button onclick="switchView('dashboard')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white font-bold text-sm transition shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span data-i18n="nav_dashboard">ڕووکاری تڕەیدەر</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-36 pb-20 px-4 relative overflow-hidden">
+            <!-- Background Glows -->
+            <div class="absolute top-20 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] -z-10"></div>
+            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-cyan-400 text-xs font-bold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span data-i18n="hero_badge">پێدانی قازانج هەموو ٥ ڕۆژ جارێک • تا ٩٠٪ پشکی تڕەیدەر</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                    <span data-i18n="hero_title_1">تواناکانت لە تڕەیدینگ بکە بە</span>
+                    <br>
+                    <span class="gradient-text" data-i18n="hero_title_2">سەرمایەی ڕاستەقینە تا $300,000</span>
+                </h1>
+                
+                <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_desc">
+                    لەگەڵ Testla Funded FX بەبێ مەترسی لەسەر پارەی خۆت تڕەید بکە. باشترین سپرێد، خێراترین سیستەمی پێدانی قازانج، و یاسای ئاسان بۆ سەرکەوتنت.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#challenges" class="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base transition glow-effect" data-i18n="btn_start">
+                        ئێستا دەستپێبکە
+                    </a>
+                    <button onclick="switchView('dashboard')" class="px-8 py-4 rounded-xl glass-card hover:border-cyan-400 text-white font-bold text-base transition flex items-center gap-2">
+                        <i class="fa-solid fa-desktop text-cyan-400"></i>
+                        <span data-i18n="btn_demo_dash">بینینی ڕووکاری ناوەوە (Demo)</span>
+                    </button>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 p-6 rounded-2xl glass-card">
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-extrabold text-white">$18.4M+</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="stat_1">کۆی قازانجی دراو</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-extrabold text-cyan-400">45,000+</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="stat_2">تڕەیدەری چالاک</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-extrabold text-white">4 کاتژمێر</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="stat_3">ناوەندی کاتی ناردنی پارە</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-extrabold text-emerald-400">90%</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="stat_4">بەرزترین پشکی قازانج</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenge Configurator Section -->
+        <section id="challenges" class="py-20 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4" data-i18n="chal_title">قەبارەی حسابەکەت هەڵبژێرە</h2>
+                <p class="text-slate-400" data-i18n="chal_subtitle">مۆدێل و قەبارەی گونجاو بۆ ستراتیژییەکەت دیاری بکە</p>
+            </div>
+
+            <!-- Step Selector -->
+            <div class="flex justify-center gap-3 mb-8">
+                <button onclick="selectModel('2step')" id="btn-2step" class="px-6 py-3 rounded-xl font-bold text-sm bg-blue-600 text-white transition">
+                    2-Step Evaluation (دوو قۆناغی)
+                </button>
+                <button onclick="selectModel('1step')" id="btn-1step" class="px-6 py-3 rounded-xl font-bold text-sm glass-card text-slate-300 hover:text-white transition">
+                    1-Step Pro (یەک قۆناغی)
+                </button>
+            </div>
+
+            <!-- Account Size Selector -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="size-buttons">
+                <button onclick="selectSize(5000)" class="size-btn px-6 py-3 rounded-xl font-bold text-sm glass-card hover:border-blue-500 transition" data-size="5000">$5,000</button>
+                <button onclick="selectSize(10000)" class="size-btn px-6 py-3 rounded-xl font-bold text-sm glass-card hover:border-blue-500 transition" data-size="10000">$10,000</button>
+                <button onclick="selectSize(25000)" class="size-btn px-6 py-3 rounded-xl font-bold text-sm glass-card hover:border-blue-500 transition" data-size="25000">$25,000</button>
+                <button onclick="selectSize(50000)" class="size-btn px-6 py-3 rounded-xl font-bold text-sm bg-cyan-500/20 border-cyan-400 text-cyan-300 border transition" data-size="50000">$50,000</button>
+                <button onclick="selectSize(100000)" class="size-btn px-6 py-3 rounded-xl font-bold text-sm glass-card hover:border-blue-500 transition" data-size="100000">$100,000</button>
+            </div>
+
+            <!-- Challenge Table Card -->
+            <div class="glass-card rounded-3xl p-6 md:p-10 glow-effect">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Phase 1 -->
+                    <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border">
+                        <div class="text-cyan-400 font-bold text-sm mb-2">قۆناغی یەکەم (Student)</div>
+                        <div class="text-2xl font-extrabold mb-4" id="p1-target">$4,000 (8%)</div>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex justify-between"><span>زەرەری ڕۆژانە:</span> <span class="font-bold text-white" id="p1-daily">$2,500 (5%)</span></li>
+                            <li class="flex justify-between"><span>زەرەری گشتی:</span> <span class="font-bold text-white" id="p1-max">$5,000 (10%)</span></li>
+                            <li class="flex justify-between"><span>کەمترین ڕۆژی تڕەید:</span> <span class="font-bold text-white">3 ڕۆژ</span></li>
+                            <li class="flex justify-between"><span>کات (Leverage):</span> <span class="font-bold text-white">1:100</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="p-6 rounded-2xl bg-brand-dark border border-brand-border" id="phase2-card">
+                        <div class="text-blue-400 font-bold text-sm mb-2">قۆناغی دووەم (Practitioner)</div>
+                        <div class="text-2xl font-extrabold mb-4" id="p2-target">$2,500 (5%)</div>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex justify-between"><span>زەرەری ڕۆژانە:</span> <span class="font-bold text-white" id="p2-daily">$2,500 (5%)</span></li>
+                            <li class="flex justify-between"><span>زەرەری گشتی:</span> <span class="font-bold text-white" id="p2-max">$5,000 (10%)</span></li>
+                            <li class="flex justify-between"><span>کەمترین ڕۆژی تڕەید:</span> <span class="font-bold text-white">3 ڕۆژ</span></li>
+                            <li class="flex justify-between"><span>کات (Leverage):</span> <span class="font-bold text-white">1:100</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Funded Master -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-b from-blue-900/30 to-brand-dark border border-cyan-500/50">
+                        <div class="text-emerald-400 font-bold text-sm mb-2">حسابی فەندکراو (Master)</div>
+                        <div class="text-2xl font-extrabold mb-4 text-emerald-400">بێ سنوور (Unlimited)</div>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex justify-between"><span>زەرەری ڕۆژانە:</span> <span class="font-bold text-white" id="m-daily">$2,500 (5%)</span></li>
+                            <li class="flex justify-between"><span>زەرەری گشتی:</span> <span class="font-bold text-white" id="m-max">$5,000 (10%)</span></li>
+                            <li class="flex justify-between"><span>پشکی قازانج:</span> <span class="font-bold text-emerald-400">80% تا 90%</span></li>
+                            <li class="flex justify-between"><span>گەڕانەوەی نرخ:</span> <span class="font-bold text-cyan-400">100% لەگەڵ یەکەم قازانج</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Checkout Bar -->
+                <div class="flex flex-col md:flex-row items-center justify-between pt-6 border-t border-brand-border gap-4">
+                    <div>
+                        <span class="text-slate-400 text-sm">نرخی بەشداریکردن (تەنها یەکجار):</span>
+                        <div class="text-3xl font-extrabold text-white" id="challenge-price">$299</div>
+                    </div>
+                    <button onclick="openCheckoutModal()" class="w-full md:w-auto px-10 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-90 text-white font-bold text-lg transition shadow-lg">
+                        کڕینی ئەم چالێنجە <i class="fa-solid fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features / Why Us -->
+        <section id="rules" class="py-16 px-4 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">پێدانی قازانج هەموو ٥ ڕۆژ جارێک</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">پێویست ناکات مانگێک چاوەڕێ بکەیت. لە Testla Funded FX هەموو ٥ ڕۆژ جارێک دەتوانیت داوای قازانجەکەت بکەیت بە USDT یان بانک.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">سپرێدی سفر (Raw Spreads)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">تڕەید لەسەر پلاتفۆرمەکانی MT5 و cTrader و Match-Trader بکە بە کەمترین کۆمیشن و خێراترین جێبەجێکردن.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">بەرزکردنەوەی سەرمایە تا $2M</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">کاتێک بە بەردەوامی قازانج دەکەیت، ئێمە قەبارەی حسابەکەت بە ڕێژەی ٢٥٪ زیاد دەکەین تا دەگاتە ٢ ملیۆن دۆلار.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-brand-border py-10 px-4 text-center text-slate-500 text-sm">
+            <div class="font-bold text-white text-lg mb-2">TESTLA FUNDED FX</div>
+            <p class="max-w-xl mx-auto mb-4">ئاگاداری مەترسی: هەموو حسابەکان لە قۆناغی هەڵسەنگاندندا دیمۆن (Simulated) بە داتای ڕاستەقینەی بازاڕەوە.</p>
+            <p>© 2026 Testla Funded FX. هەموو مافەکان پارێزراون.</p>
+        </footer>
+    </div>
+
+
+    <!-- ==================== 2. TRADER DASHBOARD (ڕووکاری ناوەوە) ==================== -->
+    <div id="dashboard-view" class="hidden min-h-screen flex flex-col md:flex-row">
+        
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 glass-card border-l border-brand-border flex flex-col justify-between p-5">
+            <div>
+                <!-- Brand -->
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center font-bold text-white">T</div>
+                        <span class="font-extrabold text-base">TESTLA <span class="text-cyan-400">FX</span></span>
+                    </div>
+                    <button onclick="switchView('landing')" class="text-xs text-slate-400 hover:text-white underline">پەڕەی سەرەکی</button>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-2">
+                    <button onclick="switchDashTab('overview')" id="tab-overview" class="dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600/20 text-cyan-400 border border-blue-500/30 font-bold text-sm transition">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>پوختەی حساب (Overview)</span>
+                    </button>
+                    <button onclick="switchDashTab('payouts')" id="tab-payouts" class="dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium text-sm transition">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>ڕاکێشانی قازانج (Payouts)</span>
+                    </button>
+                    <button onclick="switchDashTab('credentials')" id="tab-credentials" class="dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium text-sm transition">
+                        <i class="fa-solid fa-key"></i>
+                        <span>زانیاری چوونەژوورەوە (MT5)</span>
+                    </button>
+                    <button onclick="switchDashTab('certificates')" id="tab-certificates" class="dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium text-sm transition">
+                        <i class="fa-solid fa-award"></i>
+                        <span>بڕوانامەکان (Certificates)</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- User Profile Bottom -->
+            <div class="mt-8 pt-4 border-t border-brand-border">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center font-bold">AK</div>
+                    <div>
+                        <div class="text-sm font-bold">ئارام کەریم</div>
+                        <div class="text-xs text-emerald-400 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> حسابی چالاک
+                        </div>
+                    </div>
+                </div>
+                <button onclick="switchView('landing')" class="w-full py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-bold transition">
+                    <i class="fa-solid fa-right-from-bracket ml-1"></i> دەرچوون لە داشبۆرد
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+            
+            <!-- Top Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-brand-border">
+                <div>
+                    <h1 class="text-2xl font-extrabold">بەخێربێیتەوە، ئارام 👋</h1>
+                    <p class="text-slate-400 text-sm">حسابی ژمارە: <span class="text-white font-mono font-bold">#TF-884920</span> • قۆناغی یەکەم ($50,000)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="simulateTrade()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-plus"></i> تاقیکردنەوەی تڕەیدێکی قازانج (+$650)
+                    </button>
+                    <button onclick="switchView('landing')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+                        + چالێنجی نوێ
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: OVERVIEW -->
+            <div id="content-overview" class="dash-content space-y-6">
+                <!-- Key Metrics Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 rounded-2xl">
+                        <div class="text-slate-400 text-xs mb-1">باڵانسی ئێستا (Balance)</div>
+                        <div class="text-2xl font-extrabold text-white" id="dash-balance">$52,450.00</div>
+                        <div class="text-xs text-emerald-400 mt-2"><i class="fa-solid fa-arrow-trend-up"></i> +$2,450.00 (+4.9%)</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl">
+                        <div class="text-slate-400 text-xs mb-1">ئیکویتی (Equity)</div>
+                        <div class="text-2xl font-extrabold text-cyan-400" id="dash-equity">$52,450.00</div>
+                        <div class="text-xs text-slate-400 mt-2">هیچ تڕەیدێکی کراوە نییە</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl">
+                        <div class="text-slate-400 text-xs mb-1">ئامانجی قازانج (Profit Target)</div>
+                        <div class="text-2xl font-extrabold text-white">$4,000.00</div>
+                        <div class="text-xs text-blue-400 mt-2" id="dash-target-rem">$1,550.00 ماوە بۆ تەواوکردن</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl">
+                        <div class="text-slate-400 text-xs mb-1">ڕێژەی سەرکەوتن (Win Rate)</div>
+                        <div class="text-2xl font-extrabold text-emerald-400">68.4%</div>
+                        <div class="text-xs text-slate-400 mt-2">19 تڕەید (13 قازانج / 6 زەرەر)</div>
+                    </div>
+                </div>
+
+                <!-- Rules & Progress Bars -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Objectives Progress -->
+                    <div class="glass-card p-6 rounded-2xl space-y-5">
+                        <h3 class="font-bold text-lg border-b border-brand-border pb-3">ئامانج و سنوورەکانی حساب</h3>
+                        
+                        <!-- Profit Target Bar -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">ئامانجی قازانج (8%)</span>
+                                <span class="font-bold text-emerald-400" id="prog-profit-text">$2,450 / $4,000 (61%)</span>
+                            </div>
+                            <div class="w-full h-3 bg-brand-dark rounded-full overflow-hidden">
+                                <div id="prog-profit-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 61%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Daily Drawdown Bar -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">سنووری زەرەری ڕۆژانە (Max Daily Loss - 5%)</span>
+                                <span class="font-bold text-slate-300">$320 / $2,500 ماوە</span>
+                            </div>
+                            <div class="w-full h-3 bg-brand-dark rounded-full overflow-hidden">
+                                <div class="h-full bg-amber-400 rounded-full" style="width: 13%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Max Loss Bar -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-slate-300">سنووری زەرەری گشتی (Max Overall Loss - 10%)</span>
+                                <span class="font-bold text-slate-300">$0 / $5,000</span>
+                            </div>
+                            <div class="w-full h-3 bg-brand-dark rounded-full overflow-hidden">
+                                <div class="h-full bg-red-500 rounded-full" style="width: 2%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Equity Curve (CSS Chart) -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg">چاڕتی گەشەی حساب (Equity Curve)</h3>
+                            <span class="text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 font-bold">پاسەوانکراوە</span>
+                        </div>
+                        
+                        <!-- SVG Chart -->
+                        <div class="relative h-48 w-full flex items-end pt-4">
+                            <svg class="w-full h-full overflow-visible" viewBox="0 0 400 150">
+                                <defs>
+                                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4"/>
+                                        <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,120 L50,110 L100,125 L150,90 L200,95 L250,60 L300,68 L350,35 L400,20 L400,150 L0,150 Z" fill="url(#chartGrad)"/>
+                                <path d="M0,120 L50,110 L100,125 L150,90 L200,95 L250,60 L300,68 L350,35 L400,20" fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="400" cy="20" r="5" fill="#10B981" />
+                            </svg>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-500 mt-2">
+                            <span>ڕۆژی ١</span>
+                            <span>ڕۆژی ٣</span>
+                            <span>ڕۆژی ٥</span>
+                            <span>ڕۆژی ٧</span>
+                            <span>ئەمڕۆ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trade History Table -->
+                <div class="glass-card p-6 rounded-2xl overflow-x-auto">
+                    <h3 class="font-bold text-lg mb-4">مێژووی تڕەیدەکان (Trade History)</h3>
+                    <table class="w-full text-sm text-right">
+                        <thead class="text-xs text-slate-400 border-b border-brand-border">
+                            <tr>
+                                <th class="pb-3">جۆر (Symbol)</th>
+                                <th class="pb-3">ئاڕاستە</th>
+                                <th class="pb-3">قەبارە (Lot)</th>
+                                <th class="pb-3">نرخی کردنەوە</th>
+                                <th class="pb-3">نرخی داخستن</th>
+                                <th class="pb-3">قازانج / زەرەر</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trade-history-body" class="divide-y divide-brand-border/50">
+                            <tr>
+                                <td class="py-3 font-bold">XAUUSD (زێڕ)</td>
+                                <td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs">BUY</span></td>
+                                <td class="py-3">1.50</td>
+                                <td class="py-3">2642.50</td>
+                                <td class="py-3">2651.00</td>
+                                <td class="py-3 font-bold text-emerald-400">+$1,275.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold">EURUSD</td>
+                                <td class="py-3"><span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-xs">SELL</span></td>
+                                <td class="py-3">2.00</td>
+                                <td class="py-3">1.0850</td>
+                                <td class="py-3">1.0810</td>
+                                <td class="py-3 font-bold text-emerald-400">+$800.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold">NAS100</td>
+                                <td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs">BUY</span></td>
+                                <td class="py-3">1.00</td>
+                                <td class="py-3">20150.0</td>
+                                <td class="py-3">20112.5</td>
+                                <td class="py-3 font-bold text-red-400">-$375.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: PAYOUTS -->
+            <div id="content-payouts" class="dash-content hidden space-y-6">
+                <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs text-cyan-400 font-bold">پشکی تڕەیدەر: 85%</span>
+                        <h2 class="text-2xl font-extrabold mt-1">قازانجی ئامادە بۆ ڕاکێشان</h2>
+                        <p class="text-slate-400 text-sm mt-1">دوای تەواوکردنی قۆناغەکانی هەڵسەنگاندن، دەتوانیت قازانجەکەت بە USDT (TRC20) ڕابکێشیت.</p>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-3xl font-extrabold text-emerald-400 mb-2">$2,082.50</div>
+                        <button onclick="alert('داواکاری ڕاکێشانی پارەکەت بە سەرکەوتوویی نێردرا!')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+                            داواکردنی پارە (Request Payout)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CREDENTIALS -->
+            <div id="content-credentials" class="dash-content hidden">
+                <div class="glass-card p-6 rounded-2xl max-w-xl space-y-4">
+                    <h3 class="text-xl font-bold border-b border-brand-border pb-3">زانیاری پلاتفۆرمی MetaTrader 5</h3>
+                    <div class="flex justify-between py-2 border-b border-brand-border/50">
+                        <span class="text-slate-400">سێرڤەر (Server):</span>
+                        <span class="font-mono font-bold text-cyan-400">TestlaFundedFX-Demo01</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-brand-border/50">
+                        <span class="text-slate-400">ژمارەی چوونەژوورەوە (Login):</span>
+                        <span class="font-mono font-bold">884920</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-brand-border/50">
+                        <span class="text-slate-400">وشەی نهێنی (Master Password):</span>
+                        <span class="font-mono font-bold">Tfx@99201#</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CERTIFICATES -->
+            <div id="content-certificates" class="dash-content hidden">
+                <div class="glass-card p-8 rounded-2xl text-center max-w-lg mx-auto border border-cyan-500/40">
+                    <i class="fa-solid fa-award text-5xl text-cyan-400 mb-4"></i>
+                    <h3 class="text-xl font-extrabold">بڕوانامەی تڕەیدەری فەندکراو</h3>
+                    <p class="text-slate-400 text-sm my-3">بەردەوام بە لە تڕەیدکردن بۆ بەدەستهێنانی بڕوانامەی فەرمی Testla Funded FX.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-cyan-500/40">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">تەواوکردنی کڕین</h3>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <p class="text-sm text-slate-300 mb-4">تۆ خەریکیت چالێنجی <span id="modal-acc-size" class="font-bold text-cyan-400">$50,000</span> هەڵدەبژێریت.</p>
+            <div class="space-y-3 mb-6">
+                <input type="text" placeholder="ناوی تەواو" class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-brand-border text-sm focus:outline-none focus:border-cyan-400">
+                <input type="email" placeholder="ئیمەیڵەکەت" class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-brand-border text-sm focus:outline-none focus:border-cyan-400">
+                <select class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-brand-border text-sm focus:outline-none focus:border-cyan-400">
+                    <option>پلاتفۆرمی MetaTrader 5 (MT5)</option>
+                    <option>پلاتفۆرمی cTrader</option>
+                    <option>پلاتفۆرمی Match-Trader</option>
+                </select>
+                <select class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-brand-border text-sm focus:outline-none focus:border-cyan-400">
+                    <option>پارەدان بە Crypto (USDT TRC20)</option>
+                    <option>پارەدان بە Visa / MasterCard</option>
+                    <option>پارەدان بە FIB / FastPay</option>
+                </select>
+            </div>
+            <button onclick="completePurchase()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 font-bold text-white shadow-lg">
+                پارەدان و کردنەوەی داشبۆرد (<span id="modal-price">$299</span>)
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Pricing & Rules Data
+        const challengeData = {
+            5000:  { price2: 36,  price1: 49,  p1: 400,  p2: 250,  daily: 250,  max: 500 },
+            10000: { price2: 66,  price1: 89,  p1: 800,  p2: 500,  daily: 500,  max: 1000 },
+            25000: { price2: 156, price1: 199, p1: 2000, p2: 1250, daily: 1250, max: 2500 },
+            50000: { price2: 299, price1: 349, p1: 4000, p2: 2500, daily: 2500, max: 5000 },
+            100000:{ price2: 499, price1: 599, p1: 8000, p2: 5000, daily: 5000, max: 10000 }
+        };
+
+        let currentModel = '2step';
+        let currentSize = 50000;
+        let currentBalance = 52450;
+        let currentProfit = 2450;
+
+        function selectModel(model) {
+            currentModel = model;
+            document.getElementById('btn-2step').className = model === '2step' 
+                ? 'px-6 py-3 rounded-xl font-bold text-sm bg-blue-600 text-white transition' 
+                : 'px-6 py-3 rounded-xl font-bold text-sm glass-card text-slate-300 hover:text-white transition';
+            
+            document.getElementById('btn-1step').className = model === '1step' 
+                ? 'px-6 py-3 rounded-xl font-bold text-sm bg-blue-600 text-white transition' 
+                : 'px-6 py-3 rounded-xl font-bold text-sm glass-card text-slate-300 hover:text-white transition';
+
+            document.getElementById('phase2-card').style.opacity = model === '1step' ? '0.3' : '1';
+            updateCalculator();
+        }
+
+        function selectSize(size) {
+            currentSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (parseInt(btn.dataset.size) === size) {
+                    btn.className = 'size-btn px-6 py-3 rounded-xl font-bold text-sm bg-cyan-500/20 border-cyan-400 text-cyan-300 border transition';
+                } else {
+                    btn.className = 'size-btn px-6 py-3 rounded-xl font-bold text-sm glass-card hover:border-blue-500 transition';
+                }
+            });
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const d = challengeData[currentSize];
+            const p1Percent = currentModel === '1step' ? '10%' : '8%';
+            const p1Val = currentModel === '1step' ? currentSize * 0.1 : d.p1;
+
+            document.getElementById('p1-target').innerText = `$${p1Val.toLocaleString()} (${p1Percent})`;
+            document.getElementById('p1-daily').innerText = `$${d.daily.toLocaleString()} (5%)`;
+            document.getElementById('p1-max').innerText = `$${d.max.toLocaleString()} (10%)`;
+
+            document.getElementById('p2-target').innerText = `$${d.p2.toLocaleString()} (5%)`;
+            document.getElementById('p2-daily').innerText = `$${d.daily.toLocaleString()} (5%)`;
+            document.getElementById('p2-max').innerText = `$${d.max.toLocaleString()} (10%)`;
+
+            document.getElementById('m-daily').innerText = `$${d.daily.toLocaleString()} (5%)`;
+            document.getElementById('m-max').innerText = `$${d.max.toLocaleString()} (10%)`;
+
+            const price = currentModel === '2step' ? d.price2 : d.price1;
+            document.getElementById('challenge-price').innerText = `$${price}`;
+        }
+
+        // Switch between Landing Page & Dashboard
+        function switchView(view) {
+            if (view === 'dashboard') {
+                document.getElementById('landing-view').classList.add('hidden');
+                document.getElementById('dashboard-view').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            } else {
+                document.getElementById('dashboard-view').classList.add('hidden');
+                document.getElementById('landing-view').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Switch Dashboard Tabs
+        function switchDashTab(tabName) {
+            document.querySelectorAll('.dash-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.dash-tab').forEach(btn => {
+                btn.className = 'dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium text-sm transition';
+            });
+            document.getElementById(`tab-${tabName}`).className = 'dash-tab w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600/20 text-cyan-400 border border-blue-500/30 font-bold text-sm transition';
+        }
+
+        // Simulate a Winning Trade in Dashboard
+        function simulateTrade() {
+            currentBalance += 650;
+            currentProfit += 650;
+            const target = 4000;
+            const pct = Math.min(100, Math.round((currentProfit / target) * 100));
+            const rem = Math.max(0, target - currentProfit);
+
+            document.getElementById('dash-balance').innerText = `$${currentBalance.toLocaleString()}.00`;
+            document.getElementById('dash-equity').innerText = `$${currentBalance.toLocaleString()}.00`;
+            document.getElementById('dash-target-rem').innerText = rem === 0 ? '🎉 ئامانجەکە تەواو بوو!' : `$${rem.toLocaleString()}.00 ماوە بۆ تەواوکردن`;
+            document.getElementById('prog-profit-text').innerText = `$${currentProfit.toLocaleString()} / $4,000 (${pct}%)`;
+            document.getElementById('prog-profit-bar').style.width = `${pct}%`;
+
+            const tbody = document.getElementById('trade-history-body');
+            const row = `
+                <tr class="bg-emerald-500/5">
+                    <td class="py-3 font-bold">XAUUSD (زێڕ)</td>
+                    <td class="py-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs">BUY</span></td>
+                    <td class="py-3">1.00</td>
+                    <td class="py-3">2655.00</td>
+                    <td class="py-3">2661.50</td>
+                    <td class="py-3 font-bold text-emerald-400">+$650.00</td>
+                </tr>
+            `;
+            tbody.insertAdjacentHTML('afterbegin', row);
+        }
+
+        // Modal Functions
+        function openCheckoutModal() {
+            const price = currentModel === '2step' ? challengeData[currentSize].price2 : challengeData[currentSize].price1;
+            document.getElementById('modal-acc-size').innerText = `$${currentSize.toLocaleString()}`;
+            document.getElementById('modal-price').innerText = `$${price}`;
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            document.getElementById('checkout-modal').classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('flex');
+        }
+
+        function completePurchase() {
+            closeCheckoutModal();
+            switchView('dashboard');
+        }
+
+        // Language Toggle (Kurdish <-> English)
+        let isKurdish = true;
+        const translations = {
+            en: {
+                nav_challenges: "Challenges",
+                nav_rules: "Rules",
+                nav_payouts: "Payouts",
+                nav_faq: "FAQ",
+                nav_dashboard: "Trader Dashboard",
+                hero_badge: "5-Day Paydays • Up to 90% Profit Split",
+                hero_title_1: "Turn Your Trading Skills Into",
+                hero_title_2: "Real Capital Up To $300,000",
+                hero_desc: "Trade with Testla Funded FX with zero personal risk. Institutional raw spreads, fastest payouts, and trader-friendly rules.",
+                btn_start: "Start Challenge Now",
+                btn_demo_dash: "View Inner Dashboard",
+                stat_1: "Total Paid Out",
+                stat_2: "Active Traders",
+                stat_3: "Avg. Payout Time",
+                stat_4: "Max Profit Split",
+                chal_title: "Choose Your Account Size",
+                chal_subtitle: "Select the evaluation model that fits your trading style"
+            },
+            ku: {
+                nav_challenges: "چالێنجەکان",
+                nav_rules: "یاساکان",
+                nav_payouts: "ڕاکێشانی قازانج",
+                nav_faq: "پرسیارە باوەکان",
+                nav_dashboard: "ڕووکاری تڕەیدەر",
+                hero_badge: "پێدانی قازانج هەموو ٥ ڕۆژ جارێک • تا ٩٠٪ پشکی تڕەیدەر",
+                hero_title_1: "تواناکانت لە تڕەیدینگ بکە بە",
+                hero_title_2: "سەرمایەی ڕاستەقینە تا $300,000",
+                hero_desc: "لەگەڵ Testla Funded FX بەبێ مەترسی لەسەر پارەی خۆت تڕەید بکە. باشترین سپرێد، خێراترین سیستەمی پێدانی قازانج، و یاسای ئاسان بۆ سەرکەوتنت.",
+                btn_start: "ئێستا دەستپێبکە",
+                btn_demo_dash: "بینینی ڕووکاری ناوەوە (Demo)",
+                stat_1: "کۆی قازانجی دراو",
+                stat_2: "تڕەیدەری چالاک",
+                stat_3: "ناوەندی کاتی ناردنی پارە",
+                stat_4: "بەرزترین پشکی قازانج",
+                chal_title: "قەبارەی حسابەکەت هەڵبژێرە",
+                chal_subtitle: "مۆدێل و قەبارەی گونجاو بۆ ستراتیژییەکەت دیاری بکە"
+            }
+        };
+
+        function toggleLanguage() {
+            isKurdish = !isKurdish;
+            const lang = isKurdish ? 'ku' : 'en';
+            document.documentElement.dir = isKurdish ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            document.getElementById('lang-btn-text').innerText = isKurdish ? 'English' : 'کوردی';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
